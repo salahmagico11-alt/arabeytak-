@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عربيتك | اختار عربيتك بثقة</title>
+<meta name="description" content="عربيتك – منصة بيع وشراء السيارات الجديدة والمستعملة في مصر. ابحث، قارن، واشتري عربيتك بثقة.">
+<meta property="og:title" content="عربيتك | اختار عربيتك بثقة">
+<meta property="og:description" content="منصة بيع وشراء السيارات في مصر – أفراد ومعارض في مكان واحد.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b3b5c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f59e0b' font-family='Arial'%3Eع%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1) الألوان والخطوط — غيّر القيم هنا لتغيير هوية الموقع كلها
+   ========================================================= */
+:root{
+  --primary:#0b3b5c;      /* اللون الأساسي (كحلي) */
+  --primary-2:#0e5283;
+  --accent:#f59e0b;       /* لون التمييز (برتقالي ذهبي) */
+  --accent-dark:#d97706;
+  --bg:#f4f6f9;           /* خلفية الصفحة */
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --radius:14px;
+  --shadow:0 4px 18px rgba(11,59,92,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,select,textarea{font-family:inherit;font-size:15px}
+main{flex:1}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+.page{padding:28px 16px 60px}
+h1{font-size:28px;line-height:1.4}
+h2{font-size:22px}
+.muted{color:var(--muted)}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0} /* حقل مخفي ضد السبام */
+
+/* ===== الأزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-2)}
+.btn-accent{background:var(--accent);color:#1f1300}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-light{background:#fff;color:var(--primary);border:1px solid var(--border)}
+.btn-light:hover,.btn-light.active{border-color:var(--primary);background:#eef5fb}
+.btn-danger{background:#fee2e2;color:var(--danger)}
+.btn-success{background:#dcfce7;color:var(--success)}
+.btn-sm{padding:6px 12px;font-size:13px}
+.btn-block{width:100%}
+
+/* ===== الهيدر ===== */
+header.site{background:var(--primary);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.head-row{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800}
+.logo-mark{width:40px;height:40px;border-radius:11px;background:var(--accent);color:var(--primary);display:grid;place-items:center;font-size:22px}
+.logo small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1}
+nav.main-nav{display:flex;align-items:center;gap:4px}
+nav.main-nav a{padding:8px 12px;border-radius:9px;font-weight:600;font-size:15px;position:relative}
+nav.main-nav a:hover,nav.main-nav a.active{background:rgba(255,255,255,.12)}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#1f1300;font-size:12px;font-weight:800;margin-inline-start:4px;padding:0 5px}
+.count:empty{display:none}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+/* ===== الصفحة الرئيسية ===== */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,#12507c 60%,#1a6aa0 100%);color:#fff;padding:56px 0 90px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+.hero h1{font-size:42px;font-weight:800}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:18px;opacity:.9;max-width:620px;margin:8px 0 26px}
+.search-box{background:#fff;color:var(--text);border-radius:18px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.18);position:relative;z-index:2}
+.search-tabs{display:flex;gap:8px;margin-bottom:14px}
+.search-tabs button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:700;color:var(--muted)}
+.search-tabs button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.search-grid{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-30px;position:relative;z-index:3}
+.stat{background:#fff;border-radius:var(--radius);padding:16px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:24px;color:var(--primary)}
+.section{padding:40px 0 10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px;gap:12px}
+.section-head a{color:var(--primary-2);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);cursor:pointer;transition:.2s;border:2px solid transparent}
+.tile:hover{border-color:var(--accent);transform:translateY(-3px)}
+.tile .ic{font-size:34px}
+.tile h3{margin:6px 0 2px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{background:linear-gradient(160deg,#fff,#f0f6fb);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.service .ic{width:52px;height:52px;border-radius:14px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:24px;margin-bottom:10px}
+.service p{color:var(--muted);margin:4px 0 14px}
+
+/* ===== بطاقات السيارات ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.car-card{position:relative;display:flex;flex-direction:column;transition:.2s}
+.car-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(11,59,92,.14)}
+.car-img{position:relative;aspect-ratio:5/3;background:#eef2f7;display:block}
+.car-img img{width:100%;height:100%;object-fit:cover}
+.badges{position:absolute;top:10px;inset-inline-start:10px;display:flex;gap:6px}
+.badge{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.badge-accent{background:var(--accent);color:#1f1300}
+.badge-red{background:var(--danger);color:#fff}
+.fav-btn{position:absolute;top:10px;inset-inline-end:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#9ca3af;font-size:20px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);z-index:2}
+.fav-btn.on{color:#e11d48}
+.car-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.car-title{font-size:18px;font-weight:800}
+.car-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--muted)}
+.car-meta span{background:#f3f4f6;border-radius:6px;padding:1px 8px}
+.price-row{display:flex;align-items:baseline;gap:10px}
+.price{font-size:20px;color:var(--primary);font-weight:800}
+.price-row s{color:var(--muted);font-size:14px}
+.car-foot{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.chip{padding:1px 10px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:700}
+.chip-green{background:#dcfce7;color:#166534}
+.chip-yellow{background:#fef3c7;color:#92400e}
+.chip-red{background:#fee2e2;color:#991b1b}
+.chip-gray{background:#e5e7eb;color:#374151}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+
+/* ===== صفحة البحث ===== */
+.layout{display:grid;grid-template-columns:270px 1fr;gap:22px;align-items:start}
+.filters{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);position:sticky;top:86px;max-height:calc(100vh - 100px);overflow:auto}
+.filters h3{margin-bottom:10px}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:180px}
+.only-mobile{display:none}
+.empty{background:#fff;border-radius:var(--radius);padding:40px;text-align:center;box-shadow:var(--shadow);grid-column:1/-1}
+.empty .ic{font-size:48px}
+
+/* ===== النماذج ===== */
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-weight:600;font-size:14px}
+.field input,.field select,.field textarea,.toolbar input,.toolbar select,.search-grid select,.search-grid input{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;color:var(--text);font-weight:400}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #bfdbfe;border-color:var(--primary-2)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+.err{color:var(--danger);font-weight:600;min-height:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.form-card{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.form-card h3{margin:8px 0 14px;color:var(--primary);border-bottom:1px solid var(--border);padding-bottom:8px}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap}
+.radio-group label{border:1px solid var(--border);border-radius:10px;padding:8px 14px;cursor:pointer;display:flex;gap:8px;align-items:center;font-weight:600}
+.radio-group label:has(input:checked){border-color:var(--primary);background:#eef5fb}
+.thumbs-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbs-preview img{width:90px;height:64px;object-fit:cover;border-radius:8px}
+
+/* ===== تفاصيل السيارة ===== */
+.breadcrumb{font-size:14px;color:var(--muted);margin-bottom:12px}
+.breadcrumb a{color:var(--primary-2)}
+.details{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+.gallery .main{border-radius:var(--radius);overflow:hidden;aspect-ratio:5/3;background:#eef2f7}
+.gallery .main img{width:100%;height:100%;object-fit:cover}
+.gallery .thumbs{display:flex;gap:10px;margin-top:10px}
+.gallery .thumbs img{width:96px;aspect-ratio:5/3;object-fit:cover;border-radius:9px;cursor:pointer;border:2px solid transparent;opacity:.75}
+.gallery .thumbs img.on{border-color:var(--accent);opacity:1}
+.side-box{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.side-box .price{font-size:30px}
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.actions-grid .full{grid-column:1/-1}
+.specs{width:100%;border-collapse:collapse}
+.specs td{padding:10px 12px;border-bottom:1px solid var(--border)}
+.specs td:first-child{color:var(--muted);width:40%}
+.seller{display:flex;gap:12px;align-items:center}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+.calc-result{background:#f0f6fb;border-radius:10px;padding:12px;text-align:center;margin-top:6px}
+.calc-result b{font-size:22px;color:var(--primary)}
+
+/* ===== جداول ===== */
+.table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+table.data{width:100%;border-collapse:collapse;min-width:640px}
+table.data th,table.data td{padding:12px;border-bottom:1px solid var(--border);text-align:start;vertical-align:middle}
+table.data th{background:#f8fafc;color:var(--muted);font-size:13px}
+.cmp th{width:150px}
+.cmp img{width:180px;border-radius:10px}
+.best{background:#ecfdf5;color:var(--success);font-weight:800}
+
+/* ===== لوحة الإدارة ===== */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.tabs button{border:1px solid var(--border);background:#fff;padding:8px 16px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+.list-item{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);margin-bottom:10px;flex-wrap:wrap}
+.list-item img{width:130px;border-radius:9px}
+.list-item .grow{flex:1;min-width:200px}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{background:#f3f4f6;border-radius:8px;padding:3px 10px;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.tag button{border:0;background:none;color:var(--danger);cursor:pointer;font-size:14px}
+
+/* ===== نافذة منبثقة + إشعارات ===== */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:540px;max-height:92vh;overflow:auto;padding:24px;position:relative;animation:pop .2s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.modal-close{position:absolute;top:12px;inset-inline-end:14px;border:0;background:#f3f4f6;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+.modal h2{margin-bottom:4px;padding-inline-end:40px}
+.steps{display:flex;gap:6px;margin:14px 0}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--border)}
+.steps span.on{background:var(--accent)}
+.summary{background:#f8fafc;border-radius:10px;padding:12px 14px;margin:10px 0}
+.summary div{display:flex;justify-content:space-between;padding:3px 0}
+.toast-wrap{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:#111827;color:#fff;padding:10px 20px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:600;animation:pop .2s}
+.toast.ok{background:var(--success)}
+.toast.err{background:var(--danger)}
+.compare-bar{position:fixed;bottom:18px;inset-inline-end:18px;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+
+/* ===== الفوتر ===== */
+footer.site{background:#082b43;color:#cbd5e1;padding:40px 0 20px;margin-top:40px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin-bottom:8px}
+footer a{display:block;padding:2px 0}
+footer a:hover{color:var(--accent)}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:24px;padding-top:14px;text-align:center;font-size:14px}
+
+/* ===== شاشات الموبايل والتابلت ===== */
+@media (max-width:1000px){
+  .search-grid{grid-template-columns:repeat(3,1fr)}
+  .tiles,.stats,.admin-stats{grid-template-columns:repeat(2,1fr)}
+  .services{grid-template-columns:1fr 1fr}
+  .details{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  nav.main-nav{display:none;position:absolute;top:66px;inset-inline:0;background:var(--primary);flex-direction:column;align-items:stretch;padding:10px 16px 16px}
+  nav.main-nav.open{display:flex}
+  .layout{grid-template-columns:1fr}
+  .filters{display:none;position:static;max-height:none}
+  .filters.open{display:block}
+  .only-mobile{display:inline-flex}
+}
+@media (max-width:560px){
+  .hero{padding:36px 0 80px}
+  .hero h1{font-size:30px}
+  h1{font-size:23px}
+  .search-grid,.row2,.row3,.services{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .gallery .thumbs img{width:72px}
+  .list-item img{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== الهيدر (يظهر في كل الصفحات) ===== -->
+<header class="site">
+  <div class="container head-row">
+    <a href="#/" class="logo">
+      <span class="logo-mark">ع</span>
+      <span>عربيتك<small>اختار عربيتك بثقة</small></span>
+    </a>
+    <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="القائمة">☰</button>
+    <nav class="main-nav" id="nav">
+      <a href="#/" data-r="">الرئيسية</a>
+      <a href="#/cars" data-r="cars">السيارات</a>
+      <a href="#/compare" data-r="compare">المقارنة<span class="count" id="cmpCount"></span></a>
+      <a href="#/favorites" data-r="favorites">المفضلة<span class="count" id="favCount"></span></a>
+      <a href="#/account" data-r="account">حسابي</a>
+      <a href="#/admin" data-r="admin">لوحة الإدارة</a>
+      <a href="#/sell" class="btn btn-accent btn-sm" style="margin-inline-start:6px">+ أضف سيارتك</a>
+    </nav>
+  </div>
+</header>
+
+<!-- هنا يتم عرض محتوى كل صفحة بالجافاسكريبت -->
+<main id="app"></main>
+
+<!-- ===== الفوتر ===== -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo" style="color:#fff"><span class="logo-mark">ع</span><span>عربيتك</span></div>
+        <p style="margin-top:10px">منصة مصرية لبيع وشراء السيارات الجديدة والمستعملة، تجمع الأفراد والمعارض والمشترين في مكان واحد سهل وآمن.</p>
+      </div>
+      <div><h4>تصفّح</h4><a href="#/cars">كل السيارات</a><a href="#/compare">المقارنة</a><a href="#/favorites">المفضلة</a></div>
+      <div><h4>للبائعين</h4><a href="#/sell">أضف سيارتك</a><a href="#/account">إدارة إعلاناتي</a><a href="#" onclick="openValuation();return false">قيّم سيارتك</a></div>
+      <div><h4>تواصل معنا</h4><a href="tel:19000">الخط الساخن: 19000</a><a href="mailto:info@arabeytak.com">info@arabeytak.com</a><span>القاهرة – مصر</span></div>
+    </div>
+    <div class="copy">© <span id="year"></span> عربيتك – اختار عربيتك بثقة. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+/* =========================================================
+   2) البيانات الأساسية — قوائم الماركات والمحافظات
+   (يمكن تعديلها أيضًا من لوحة الإدارة)
+   ========================================================= */
+const BRANDS = {
+  'تويوتا':['كورولا','فورتشنر','ياريس','راف 4'],
+  'هيونداي':['إلنترا','توسان','أكسنت','كريتا'],
+  'كيا':['سبورتاج','سيراتو','بيكانتو'],
+  'نيسان':['صني','قشقاي','سنترا'],
+  'إم جي':['ZS','5','HS'],
+  'شيري':['تيجو 7','تيجو 4','أريزو 5'],
+  'سكودا':['أوكتافيا','كودياك'],
+  'رينو':['لوجان','داستر','ميجان'],
+  'بيجو':['3008','2008','301'],
+  'مرسيدس':['C200','E200','GLC'],
+  'بي إم دبليو':['320i','X3','520i'],
+  'شيفروليه':['أوبترا','كابتيفا']
+};
+const GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الدقهلية','الشرقية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','شمال سيناء','جنوب سيناء','الوادي الجديد'];
+const FUELS = ['بنزين','ديزل','هايبرد','كهرباء','غاز طبيعي'];
+const TRANS = ['أوتوماتيك','مانيوال'];
+const STATUS = {active:['منشور','chip-green'],pending:['قيد المراجعة','chip-yellow'],rejected:['مرفوض','chip-red'],paused:['موقوف','chip-gray'],sold:['تم البيع','chip']};
+const ORDER_STATUS = ['جديد','قيد المتابعة','مكتمل','ملغي'];
+
+/* بيانات تجريبية للعرض — الأسعار للتوضيح فقط */
+function seed(){
+  const d = n => Date.now() - n*86400000;
+  const s = (name,type,phone) => ({name,type,phone});
+  const cars = [
+    [1,'تويوتا','كورولا',2023,1450000,null,'القاهرة','مستعملة',32000,'بنزين','أوتوماتيك',1600,'sedan','#c0c4c8','فضي',s('معرض النخبة للسيارات','معرض','01012345671'),true,2],
+    [2,'هيونداي','إلنترا',2024,1395000,1480000,'الجيزة','جديدة',0,'بنزين','أوتوماتيك',1600,'sedan','#1e3a8a','كحلي',s('أوتو ستار','معرض','01112345672'),false,1],
+    [3,'كيا','سبورتاج',2022,1850000,null,'الإسكندرية','مستعملة',58000,'بنزين','أوتوماتيك',1600,'suv','#f1f1ef','أبيض',s('أحمد سمير','فرد','01212345673'),true,5],
+    [4,'نيسان','صني',2021,720000,null,'الدقهلية','مستعملة',74000,'بنزين','أوتوماتيك',1500,'sedan','#991b1b','أحمر',s('محمود علي','فرد','01512345674'),false,3],
+    [5,'إم جي','ZS',2024,1150000,1220000,'القاهرة','جديدة',0,'بنزين','أوتوماتيك',1500,'suv','#0f766e','أخضر',s('المصرية للسيارات','معرض','01012345675'),true,1],
+    [6,'شيري','تيجو 7',2023,1320000,null,'الشرقية','مستعملة',25000,'بنزين','أوتوماتيك',1500,'suv','#111827','أسود',s('كريم حسن','فرد','01112345676'),false,6],
+    [7,'سكودا','أوكتافيا',2020,1050000,null,'الغربية','مستعملة',95000,'بنزين','أوتوماتيك',1400,'sedan','#6b7280','رمادي',s('ياسر فؤاد','فرد','01212345677'),false,8],
+    [8,'رينو','لوجان',2019,430000,null,'أسيوط','مستعملة',110000,'بنزين','مانيوال',1600,'sedan','#e5e7eb','أبيض',s('مصطفى رجب','فرد','01012345678'),false,10],
+    [9,'بيجو','3008',2022,1680000,null,'الإسكندرية','مستعملة',48000,'بنزين','أوتوماتيك',1600,'suv','#1d4ed8','أزرق',s('معرض البحر للسيارات','معرض','01112345679'),true,4],
+    [10,'مرسيدس','C200',2021,3950000,null,'القاهرة','مستعملة',39000,'بنزين','أوتوماتيك',2000,'sedan','#0b0b0b','أسود',s('معرض النخبة للسيارات','معرض','01012345671'),false,7],
+    [11,'كيا','بيكانتو',2024,785000,820000,'الجيزة','جديدة',0,'بنزين','أوتوماتيك',1200,'hatch','#dc2626','أحمر',s('أوتو ستار','معرض','01112345672'),false,2],
+    [12,'تويوتا','فورتشنر',2020,2650000,null,'البحر الأحمر','مستعملة',88000,'ديزل','أوتوماتيك',2800,'suv','#a8a29e','بيج',s('شريف عادل','فرد','01512345680'),false,9],
+    [13,'بي إم دبليو','320i',2019,2300000,null,'القاهرة','مستعملة',67000,'بنزين','أوتوماتيك',2000,'sedan','#f8fafc','أبيض',s('عمر طارق','فرد','01212345681'),false,12],
+    [14,'هيونداي','توسان',2023,2150000,null,'المنوفية','مستعملة',30000,'هايبرد','أوتوماتيك',1600,'suv','#475569','رمادي',s('المصرية للسيارات','معرض','01012345675'),true,3],
+    [15,'شيفروليه','أوبترا',2018,390000,null,'الفيوم','مستعملة',120000,'بنزين','مانيوال',1600,'sedan','#7c2d12','نبيتي',s('حسام نبيل','فرد','01112345682'),false,0,'pending']
+  ].map(r => ({
+    id:r[0],brand:r[1],model:r[2],year:r[3],price:r[4],oldPrice:r[5],gov:r[6],condition:r[7],km:r[8],fuel:r[9],trans:r[10],
+    engine:r[11],body:r[12],color:r[13],colorName:r[14],seller:r[15],featured:r[16],created:d(r[17]),status:r[18]||'active',photos:[],
+    desc: r[7]==='جديدة' ? 'سيارة زيرو بضمان الوكيل، متاحة للتسليم الفوري مع إمكانية التقسيط.' : 'السيارة بحالة ممتازة، صيانات توكيل منتظمة، بدون حوادث، الفحص متاح في أي مركز.'
+  }));
+  return {
+    cars, favs:[], compare:[], blocked:[], nextId:16,
+    brands: JSON.parse(JSON.stringify(BRANDS)), govs:[...GOVS],
+    orders:[
+      {id:1001,carId:3,type:'طلب شراء',name:'هاني مجدي',phone:'01098765432',message:'مهتم بالسيارة، هل السعر قابل للتفاوض؟',date:d(1),status:'جديد'},
+      {id:1002,carId:1,type:'تجربة قيادة',name:'سارة محمد',phone:'01198765433',message:'السبت 11:00 صباحًا',date:d(2),status:'قيد المتابعة'}
+    ],
+    reports:[{id:1,carId:8,reason:'السعر غير منطقي',details:'السعر المكتوب أقل من سعر السوق بكتير',date:d(1),resolved:false}]
+  };
+}
+
+/* =========================================================
+   3) الحفظ في المتصفح (localStorage)
+   في النسخة النهائية تُستبدل بقاعدة بيانات Supabase
+   ========================================================= */
+const KEY = 'arabeytak_v1';
+let db;
+function load(){
+  try { const s = localStorage.getItem(KEY); if (s) { db = JSON.parse(s); return; } } catch(e){}
+  db = seed();
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch(e){ toast('تعذّر الحفظ في المتصفح (المساحة ممتلئة)','err'); }
+}
+
+/* =========================================================
+   4) أدوات مساعدة
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtPrice = n => Number(n).toLocaleString('ar-EG') + ' ج.م';
+const fmtKm = n => n ? Number(n).toLocaleString('ar-EG') + ' كم' : 'زيرو';
+const fmtDate = t => new Date(t).toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'});
+const carById = id => db.cars.find(c => c.id == id);
+const carTitle = c => `${c.brand} ${c.model} ${c.year}`;
+const opts = (arr, sel='', ph='') => (ph!==null?`<option value="">${ph}</option>`:'') + arr.map(v => `<option ${String(v)===String(sel)?'selected':''}>${esc(v)}</option>`).join('');
+const years = () => { const a=[]; for(let y=new Date().getFullYear()+1; y>=1990; y--) a.push(y); return a; };
+const isVisible = c => c.status==='active' && !db.blocked.includes(c.seller.phone);
+const PHONE_RE = /^01[0125]\d{8}$/;
+
+/* رسم صورة السيارة (SVG) بلون السيارة — تُستبدل بصور حقيقية يرفعها البائع */
+const SHAPES = {
+  sedan:{b:'M30 168 L30 146 Q32 130 52 127 L118 118 L160 84 Q170 76 188 76 L262 76 Q280 76 292 88 L326 118 L362 126 Q376 130 376 146 L376 168 Z',w:'M168 90 Q174 86 188 86 L236 86 L236 116 L134 116 Z M246 86 L260 86 Q274 86 282 96 L304 116 L246 116 Z',wh:[110,296]},
+  suv:{b:'M30 170 L30 124 Q32 110 50 107 L92 102 L118 64 Q124 56 138 56 L300 56 Q314 56 320 68 L340 102 L364 108 Q376 112 376 128 L376 170 Z',w:'M126 70 Q130 66 140 66 L214 66 L214 100 L104 100 Z M224 66 L296 66 Q306 66 310 74 L326 100 L224 100 Z',wh:[108,298]},
+  hatch:{b:'M40 168 L40 140 Q42 126 60 123 L112 116 L150 80 Q158 72 172 72 L292 72 Q306 72 312 84 L330 130 L334 168 Z',w:'M156 86 Q162 82 172 82 L228 82 L228 114 L124 114 Z M238 82 L290 82 Q300 82 304 90 L316 114 L238 114 Z',wh:[112,280]}
+};
+function carSVG(color, body='sedan', v=0){
+  const bg = [['#e0ecf7','#f8fbff'],['#fdf2e3','#fffaf3'],['#e7f5ef','#f7fcfa']][v%3];
+  const sh = SHAPES[body] || SHAPES.sedan;
+  const flip = v%3===1 ? 'transform="translate(406 0) scale(-1 1)"' : '';
+  const wheel = x => `<circle cx="${x}" cy="170" r="27" fill="#1f2937"/><circle cx="${x}" cy="170" r="13" fill="#cbd5e1"/><circle cx="${x}" cy="170" r="4" fill="#64748b"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><rect width="400" height="240" fill="url(#g)"/><ellipse cx="203" cy="197" rx="172" ry="11" fill="#000" opacity=".13"/><g ${flip}><path d="${sh.b}" fill="${color}" stroke="rgba(0,0,0,.28)" stroke-width="1.5"/><path d="${sh.b}" fill="url(#s)"/><path d="${sh.w}" fill="#1e293b" opacity=".78"/>${wheel(sh.wh[0])}${wheel(sh.wh[1])}</g></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const carImages = c => c.photos && c.photos.length ? c.photos : [0,1,2].map(v => carSVG(c.color, c.body, v));
+const carImg = c => carImages(c)[0];
+
+/* إشعار صغير أسفل الشاشة */
+function toast(msg, type=''){
+  const t = document.createElement('div');
+  t.className = 'toast ' + type; t.textContent = msg;
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+/* النافذة المنبثقة */
+function openModal(html){ $('#modal').innerHTML = `<button class="modal-close" onclick="closeModal()" aria-label="إغلاق">✕</button>` + html; $('#modalBg').classList.add('open'); }
+function closeModal(){ $('#modalBg').classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
+/* حقل نموذج جاهز: عنوان + عنصر إدخال + مكان لرسالة الخطأ */
+const field = (label, input) => `<label class="field"><span>${label}</span>${input}<small class="err"></small></label>`;
+
+/* التحقق من النماذج: الحقول المطلوبة + رقم الموبايل المصري */
+function checkForm(form){
+  let ok = true;
+  form.querySelectorAll('[required]').forEach(el => {
+    const f = el.closest('.field'); const v = el.value.trim(); let msg = '';
+    if (!v) msg = 'هذا الحقل مطلوب';
+    else if (el.dataset.type==='phone' && !PHONE_RE.test(v)) msg = 'رقم موبايل غير صحيح (11 رقم يبدأ بـ 010 / 011 / 012 / 015)';
+    else if (el.type==='number' && el.min && +v < +el.min) msg = 'القيمة أقل من المسموح';
+    if (f){ f.classList.toggle('invalid', !!msg); f.querySelector('.err').textContent = msg; }
+    if (msg) ok = false;
+  });
+  if (!ok) toast('راجع البيانات المطلوبة','err');
+  return ok;
+}
+const formData = form => Object.fromEntries(new FormData(form).entries());
+
+/* تحديث قائمة الموديلات عند اختيار الماركة */
+function fillModels(bSel, mSel, ph='كل الموديلات', sel=''){
+  mSel.innerHTML = opts(db.brands[bSel.value] || [], sel, ph);
+}
+
+/* =========================================================
+   5) التنقل بين الصفحات (Router)
+   كل صفحة لها رابط مثل #/cars أو #/car/3
+   ========================================================= */
+function render(){
+  const parts = (location.hash.replace(/^#/,'') || '/').split('/').filter(Boolean);
+  const page = parts[0] || '';
+  const app = $('#app');
+  switch(page){
+    case '':          app.innerHTML = homePage(); break;
+    case 'cars':      app.innerHTML = carsPage(); renderResults(); break;
+    case 'car':       app.innerHTML = detailsPage(parts[1]); calcLoan(); break;
+    case 'compare':   app.innerHTML = comparePage(); break;
+    case 'favorites': app.innerHTML = favoritesPage(); break;
+    case 'sell':      app.innerHTML = sellPage(); break;
+    case 'account':   app.innerHTML = accountPage(); break;
+    case 'admin':     app.innerHTML = adminPage(); break;
+    default:          app.innerHTML = notFound();
+  }
+  document.querySelectorAll('#nav a[data-r]').forEach(a => a.classList.toggle('active', a.dataset.r===page));
+  $('#cmpCount').textContent = db.compare.length || '';
+  $('#favCount').textContent = db.favs.length || '';
+  if (db.compare.length && page!=='compare') app.insertAdjacentHTML('beforeend', `<a href="#/compare" class="btn btn-accent compare-bar">⇄ قارن ${db.compare.length} سيارات</a>`);
+}
+window.addEventListener('hashchange', () => { $('#nav').classList.remove('open'); render(); window.scrollTo(0,0); });
+
+/* =========================================================
+   6) بطاقة السيارة (تُستخدم في كل القوائم)
+   ========================================================= */
+function card(c){
+  const fav = db.favs.includes(c.id), cmp = db.compare.includes(c.id);
+  return `<article class="card car-card">
+    <a href="#/car/${c.id}" class="car-img"><img src="${carImg(c)}" alt="${esc(carTitle(c))}" loading="lazy">
+      <span class="badges">${c.featured?'<span class="badge badge-accent">★ مميزة</span>':''}${c.oldPrice?'<span class="badge badge-red">عرض</span>':''}</span></a>
+    <button class="fav-btn ${fav?'on':''}" onclick="toggleFav(${c.id})" aria-label="إضافة للمفضلة">♥</button>
+    <div class="car-body">
+      <a href="#/car/${c.id}" class="car-title">${esc(c.brand)} ${esc(c.model)}</a>
+      <div class="car-meta"><span>${c.year}</span><span>${fmtKm(c.km)}</span><span>${c.trans}</span><span>${c.fuel}</span></div>
+      <div class="price-row"><strong class="price">${fmtPrice(c.price)}</strong>${c.oldPrice?`<s>${fmtPrice(c.oldPrice)}</s>`:''}</div>
+      <div class="car-foot"><span>📍 ${esc(c.gov)}</span><span class="chip ${c.condition==='جديدة'?'chip-green':''}">${c.condition}</span></div>
+      <div class="card-actions">
+        <a class="btn btn-primary btn-sm" href="#/car/${c.id}">التفاصيل</a>
+        <button class="btn btn-light btn-sm ${cmp?'active':''}" onclick="toggleCompare(${c.id})">${cmp?'✓ في المقارنة':'⇄ قارن'}</button>
+      </div>
+    </div></article>`;
+}
+const emptyBox = (ic, title, text, btn='') => `<div class="empty"><div class="ic">${ic}</div><h3>${title}</h3><p class="muted">${text}</p>${btn?`<div style="margin-top:14px">${btn}</div>`:''}</div>`;
+
+function toggleFav(id){
+  const i = db.favs.indexOf(id);
+  i>-1 ? db.favs.splice(i,1) : db.favs.push(id);
+  save(); toast(i>-1 ? 'تم الحذف من المفضلة' : 'تمت الإضافة للمفضلة ♥', i>-1?'':'ok'); render();
+}
+function toggleCompare(id){
+  const i = db.compare.indexOf(id);
+  if (i>-1) db.compare.splice(i,1);
+  else { if (db.compare.length>=4) return toast('يمكن مقارنة 4 سيارات بحد أقصى','err'); db.compare.push(id); }
+  save(); toast(i>-1 ? 'تمت الإزالة من المقارنة' : 'تمت الإضافة للمقارنة','ok'); render();
+}
+
+/* =========================================================
+   7) الصفحة الرئيسية
+   ========================================================= */
+let heroCond = '';
+function homePage(){
+  const visible = db.cars.filter(isVisible);
+  const featured = visible.filter(c => c.featured).slice(0,4);
+  const offers = visible.filter(c => c.oldPrice).slice(0,4);
+  const latest = [...visible].sort((a,b) => b.created-a.created).slice(0,8);
+  const dealers = new Set(visible.filter(c=>c.seller.type==='معرض').map(c=>c.seller.name)).size;
+  return `
+  <section class="hero"><div class="container">
+    <h1>اختار <span>عربيتك</span> بثقة</h1>
+    <p>آلاف السيارات الجديدة والمستعملة من أفراد ومعارض في كل محافظات مصر. ابحث، قارن، واشتري بأمان.</p>
+    <form class="search-box" onsubmit="homeSearch(event)">
+      <div class="search-tabs">
+        ${['','جديدة','مستعملة'].map(v=>`<button type="button" class="${heroCond===v?'on':''}" onclick="heroCond='${v}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${v||'الكل'}</button>`).join('')}
+      </div>
+      <div class="search-grid">
+        <select name="brand" aria-label="الماركة" onchange="fillModels(this,this.form.model)">${opts(Object.keys(db.brands),'','كل الماركات')}</select>
+        <select name="model" aria-label="الموديل">${opts([],'','كل الموديلات')}</select>
+        <select name="maxPrice" aria-label="أقصى سعر">${opts([],'','أقصى سعر')}${[500000,800000,1000000,1500000,2000000,3000000,5000000].map(p=>`<option value="${p}">حتى ${fmtPrice(p)}</option>`).join('')}</select>
+        <select name="gov" aria-label="المحافظة">${opts(db.govs,'','كل المحافظات')}</select>
+        <select name="yearFrom" aria-label="سنة الصنع">${opts([],'','سنة الصنع من')}${years().map(y=>`<option>${y}</option>`).join('')}</select>
+        <button class="btn btn-accent">🔍 ابحث</button>
+      </div>
+    </form>
+  </div></section>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><b>${visible.length.toLocaleString('ar-EG')}</b>سيارة متاحة</div>
+      <div class="stat"><b>${dealers.toLocaleString('ar-EG')}</b>معرض موثّق</div>
+      <div class="stat"><b>${db.govs.length.toLocaleString('ar-EG')}</b>محافظة</div>
+      <div class="stat"><b>🔒</b>دفع آمن</div>
+    </div>
+
+    <section class="section">
+      <div class="tiles">
+        <div class="tile" onclick="goFilter({condition:'جديدة'})"><div class="ic">✨</div><h3>سيارات جديدة</h3><p class="muted">زيرو بضمان الوكيل</p></div>
+        <div class="tile" onclick="goFilter({condition:'مستعملة'})"><div class="ic">🚗</div><h3>سيارات مستعملة</h3><p class="muted">مفحوصة وبأسعار مناسبة</p></div>
+        <div class="tile" onclick="goFilter({sellerType:'معرض'})"><div class="ic">🏢</div><h3>المعارض</h3><p class="muted">سيارات من معارض موثّقة</p></div>
+        <div class="tile" onclick="document.getElementById('services').scrollIntoView()"><div class="ic">🛠️</div><h3>خدمات السيارات</h3><p class="muted">تقييم، تمويل، تجربة قيادة</p></div>
+      </div>
+    </section>
+
+    ${featured.length?`<section class="section"><div class="section-head"><h2>★ سيارات مميزة</h2><a href="#/cars" onclick="resetFilters()">عرض الكل ←</a></div><div class="grid">${featured.map(card).join('')}</div></section>`:''}
+    ${offers.length?`<section class="section"><div class="section-head"><h2>🔥 عروض حالية</h2></div><div class="grid">${offers.map(card).join('')}</div></section>`:''}
+    <section class="section"><div class="section-head"><h2>أحدث السيارات المضافة</h2><a href="#/cars" onclick="resetFilters()">عرض الكل ←</a></div><div class="grid">${latest.map(card).join('')}</div></section>
+
+    <section class="section" id="services">
+      <div class="section-head"><h2>خدمات عربيتك</h2></div>
+      <div class="services">
+        <div class="service"><div class="ic">📋</div><h3>قيّم سيارتك</h3><p>اعرف السعر المناسب لسيارتك قبل البيع من خبراء عربيتك.</p><button class="btn btn-primary btn-sm" onclick="openValuation()">اطلب تقييم</button></div>
+        <div class="service"><div class="ic">💳</div><h3>التمويل والتقسيط</h3><p>احسب القسط الشهري المتوقع واطلع على خيارات التمويل المتاحة.</p><button class="btn btn-primary btn-sm" onclick="openLoanInfo()">احسب القسط</button></div>
+        <div class="service"><div class="ic">🛣️</div><h3>تجربة قيادة</h3><p>احجز موعد لتجربة السيارة مع البائع قبل ما تقرر.</p><a class="btn btn-primary btn-sm" href="#/cars">اختار سيارة</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="form-card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#fff7e6,#fff)">
+        <div><h2>عندك عربية عايز تبيعها؟</h2><p class="muted">أنشر إعلانك مجانًا ووصل لآلاف المشترين في كل محافظات مصر.</p></div>
+        <a href="#/sell" class="btn btn-accent">+ أضف سيارتك الآن</a>
+      </div>
+    </section>
+  </div>`;
+}
+function homeSearch(e){
+  e.preventDefault();
+  const d = formData(e.target);
+  resetFilters();
+  Object.assign(F, {brand:d.brand, model:d.model, maxPrice:d.maxPrice, gov:d.gov, yearFrom:d.yearFrom, condition:heroCond});
+  location.hash = '#/cars';
+}
+function goFilter(obj){ resetFilters(); Object.assign(F, obj); location.hash = '#/cars'; }
+
+/* =========================================================
+   8) صفحة البحث والفلاتر
+   ========================================================= */
+let F;
+function resetFilters(){ F = {q:'',brand:'',model:'',minPrice:'',maxPrice:'',yearFrom:'',yearTo:'',gov:'',condition:'',maxKm:'',fuel:'',trans:'',sellerType:'',sort:'new'}; }
+resetFilters();
+
+function filterCars(){
+  const q = F.q.trim();
+  let list = db.cars.filter(isVisible).filter(c =>
+    (!q || `${c.brand} ${c.model} ${c.year} ${c.gov}`.includes(q)) &&
+    (!F.brand || c.brand===F.brand) && (!F.model || c.model===F.model) &&
+    (!F.minPrice || c.price >= +F.minPrice) && (!F.maxPrice || c.price <= +F.maxPrice) &&
+    (!F.yearFrom || c.year >= +F.yearFrom) && (!F.yearTo || c.year <= +F.yearTo) &&
+    (!F.gov || c.gov===F.gov) && (!F.condition || c.condition===F.condition) &&
+    (!F.maxKm || c.km <= +F.maxKm) && (!F.fuel || c.fuel===F.fuel) &&
+    (!F.trans || c.trans===F.trans) && (!F.sellerType || c.seller.type===F.sellerType)
+  );
+  const sorts = {new:(a,b)=>b.created-a.created, priceAsc:(a,b)=>a.price-b.price, priceDesc:(a,b)=>b.price-a.price, yearDesc:(a,b)=>b.year-a.year, kmAsc:(a,b)=>a.km-b.km};
+  return list.sort(sorts[F.sort] || sorts.new);
+}
+
+function carsPage(){
+  return `<section class="container page">
+    <div class="breadcrumb"><a href="#/">الرئيسية</a> / السيارات</div>
+    <div class="section-head"><div><h1>السيارات المتاحة</h1><p class="muted" id="count"></p></div></div>
+    <div class="layout">
+      <aside class="filters" id="filters">
+        <form id="ff" onchange="readFilters()" onsubmit="return false">
+          <h3>تصفية النتائج</h3>
+          ${field('حالة السيارة',`<select name="condition">${opts(['جديدة','مستعملة'],F.condition,'الكل')}</select>`)}
+          ${field('الماركة',`<select name="brand" onchange="fillModels(this,this.form.model)">${opts(Object.keys(db.brands),F.brand,'كل الماركات')}</select>`)}
+          ${field('الموديل',`<select name="model">${opts(db.brands[F.brand]||[],F.model,'كل الموديلات')}</select>`)}
+          <div class="row2">
+            ${field('السعر من',`<input type="number" name="minPrice" min="0" step="10000" value="${F.minPrice}" placeholder="ج.م">`)}
+            ${field('السعر إلى',`<input type="number" name="maxPrice" min="0" step="10000" value="${F.maxPrice}" placeholder="ج.م">`)}
+          </div>
+          <div class="row2">
+            ${field('سنة من',`<select name="yearFrom">${opts(years(),F.yearFrom,'أي سنة')}</select>`)}
+            ${field('سنة إلى',`<select name="yearTo">${opts(years(),F.yearTo,'أي سنة')}</select>`)}
+          </div>
+          ${field('المحافظة',`<select name="gov">${opts(db.govs,F.gov,'كل المحافظات')}</select>`)}
+          ${field('أقصى عدد كيلومترات',`<select name="maxKm">${opts([],'','أي عدد')}${[10000,30000,60000,100000,150000].map(k=>`<option value="${k}" ${String(k)===F.maxKm?'selected':''}>حتى ${fmtKm(k)}</option>`).join('')}</select>`)}
+          ${field('نوع الوقود',`<select name="fuel">${opts(FUELS,F.fuel,'الكل')}</select>`)}
+          ${field('ناقل الحركة',`<select name="trans">${opts(TRANS,F.trans,'الكل')}</select>`)}
+          ${field('نوع البائع',`<select name="sellerType">${opts(['فرد','معرض'],F.sellerType,'الكل')}</select>`)}
+          <button type="button" class="btn btn-light btn-block" onclick="resetFilters();render()">مسح الفلاتر</button>
+        </form>
+      </aside>
+      <div>
+        <div class="toolbar">
+          <button class="btn btn-light only-mobile" onclick="$('#filters').classList.toggle('open')">⚙️ الفلاتر</button>
+          <input type="search" placeholder="ابحث بالماركة أو الموديل أو المحافظة..." value="${esc(F.q)}" oninput="F.q=this.value;renderResults()">
+          <select onchange="F.sort=this.value;renderResults()" aria-label="الترتيب">
+            ${[['new','الأحدث'],['priceAsc','السعر: الأقل أولًا'],['priceDesc','السعر: الأعلى أولًا'],['yearDesc','سنة الصنع: الأحدث'],['kmAsc','الأقل كيلومترات']].map(([v,t])=>`<option value="${v}" ${F.sort===v?'selected':''}>${t}</option>`).join('')}
+          </select>
+        </div>
+        <div class="grid" id="results"></div>
+      </div>
+    </div></section>`;
+}
+function readFilters(){
+  const d = formData($('#ff'));
+  Object.assign(F, d);
+  renderResults();
+}
+function renderResults(){
+  const list = filterCars();
+  $('#count').textContent = `${list.length.toLocaleString('ar-EG')} سيارة مطابقة`;
+  $('#results').innerHTML = list.length ? list.map(card).join('') :
+    emptyBox('🔍','لا توجد نتائج','جرّب تغيير الفلاتر أو توسيع نطاق البحث.',`<button class="btn btn-primary" onclick="resetFilters();render()">مسح الفلاتر</button>`);
+}
+
+/* =========================================================
+   9) صفحة تفاصيل السيارة
+   ========================================================= */
+function detailsPage(id){
+  const c = carById(id);
+  if (!c || (c.status!=='active' && !c.mine)) return notFound('هذا الإعلان غير متاح حاليًا');
+  const imgs = carImages(c);
+  const fav = db.favs.includes(c.id), cmp = db.compare.includes(c.id);
+  const similar = db.cars.filter(x => isVisible(x) && x.id!==c.id && (x.brand===c.brand || Math.abs(x.price-c.price) < 400000)).slice(0,4);
+  const specs = [['الماركة',c.brand],['الموديل',c.model],['سنة الصنع',c.year],['الحالة',c.condition],['عدد الكيلومترات',fmtKm(c.km)],['نوع الوقود',c.fuel],['ناقل الحركة',c.trans],['سعة المحرك',c.engine+' سي سي'],['اللون',c.colorName||'—'],['المحافظة',c.gov],['تاريخ النشر',fmtDate(c.created)]];
+  return `<section class="container page">
+    <div class="breadcrumb"><a href="#/">الرئيسية</a> / <a href="#/cars">السيارات</a> / ${esc(carTitle(c))}</div>
+    ${c.status!=='active'?`<div class="notice">حالة الإعلان: ${STATUS[c.status][0]} — لا يظهر للزوار حاليًا.</div>`:''}
+    <div class="details">
+      <div>
+        <div class="gallery">
+          <div class="main"><img id="mainImg" src="${imgs[0]}" alt="${esc(carTitle(c))}"></div>
+          <div class="thumbs">${imgs.map((src,i)=>`<img src="${src}" class="${i?'':'on'}" alt="صورة ${i+1}" onclick="$('#mainImg').src=this.src;this.parentNode.querySelectorAll('img').forEach(x=>x.classList.remove('on'));this.classList.add('on')">`).join('')}</div>
+        </div>
+        <div class="side-box" style="margin-top:18px"><h2>وصف البائع</h2><p style="margin-top:6px;white-space:pre-line">${esc(c.desc)}</p></div>
+        <div class="side-box"><h2 style="margin-bottom:8px">المواصفات والحالة</h2><table class="specs">${specs.map(([k,v])=>`<tr><td>${k}</td><td><b>${esc(v)}</b></td></tr>`).join('')}</table></div>
+      </div>
+
+      <div>
+        <div class="side-box">
+          <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+            <h1 style="font-size:24px">${esc(c.brand)} ${esc(c.model)} ${c.year}</h1>
+            <span class="chip ${c.condition==='جديدة'?'chip-green':''}">${c.condition}</span>
+          </div>
+          <p class="muted">📍 ${esc(c.gov)} · ${fmtKm(c.km)} · ${c.trans}</p>
+          <div class="price-row" style="margin-top:8px"><strong class="price">${fmtPrice(c.price)}</strong>${c.oldPrice?`<s>${fmtPrice(c.oldPrice)}</s>`:''}</div>
+          <div class="actions-grid">
+            <button class="btn btn-accent full" onclick="openBuy(${c.id})">🔒 اشتري وادفع أونلاين</button>
+            <button class="btn btn-primary full" onclick="openRequest(${c.id},'طلب شراء')">📩 قدّم طلب شراء</button>
+            <button class="btn btn-light" onclick="openRequest(${c.id},'استفسار')">💬 استفسار</button>
+            <button class="btn btn-light" onclick="openTestDrive(${c.id})">🛣️ تجربة قيادة</button>
+            <button class="btn btn-light ${fav?'active':''}" onclick="toggleFav(${c.id})">${fav?'♥ في المفضلة':'♡ المفضلة'}</button>
+            <button class="btn btn-light ${cmp?'active':''}" onclick="toggleCompare(${c.id})">${cmp?'✓ في المقارنة':'⇄ قارن'}</button>
+          </div>
+        </div>
+
+        <div class="side-box">
+          <h3 style="margin-bottom:10px">معلومات البائع</h3>
+          <div class="seller"><div class="avatar">${esc(c.seller.name[0])}</div><div><b>${esc(c.seller.name)}</b><div class="muted">${c.seller.type==='معرض'?'🏢 معرض سيارات':'👤 بائع فرد'}</div></div></div>
+          <div class="actions-grid">
+            <button class="btn btn-primary" id="phoneBtn" onclick="this.textContent='📞 ${c.seller.phone}';this.onclick=()=>location.href='tel:${c.seller.phone}'">📞 إظهار الرقم</button>
+            <a class="btn btn-success" href="https://wa.me/2${c.seller.phone}?text=${encodeURIComponent('مهتم بإعلان '+carTitle(c)+' على عربيتك')}" target="_blank" rel="noopener">واتساب</a>
+          </div>
+          <p class="muted" style="font-size:13px;margin-top:10px">نصيحة: لا تحوّل أي مبالغ قبل معاينة السيارة والتأكد من الأوراق.</p>
+        </div>
+
+        <div class="side-box">
+          <h3>💳 احسب قسطك (تقديري)</h3>
+          <form id="loan" oninput="calcLoan()" data-price="${c.price}">
+            ${field('المقدّم: <span id="dpv"></span>',`<input type="range" name="dp" min="20" max="80" step="5" value="30">`)}
+            <div class="row2">
+              ${field('المدة',`<select name="months">${[12,24,36,48,60].map(m=>`<option value="${m}" ${m===48?'selected':''}>${m/12} سنوات</option>`).join('')}</select>`)}
+              ${field('نسبة الفائدة السنوية %',`<input type="number" name="rate" value="18" min="0" max="50" step="0.5">`)}
+            </div>
+          </form>
+          <div class="calc-result" id="loanRes"></div>
+          <p class="muted" style="font-size:12px;margin-top:6px">حساب مبدئي بفائدة ثابتة — القسط الفعلي تحدده جهة التمويل.</p>
+        </div>
+        <button class="btn btn-light btn-sm" onclick="openReport(${c.id})">⚠️ الإبلاغ عن الإعلان</button>
+      </div>
+    </div>
+    ${similar.length?`<section class="section"><div class="section-head"><h2>سيارات مشابهة</h2></div><div class="grid">${similar.map(card).join('')}</div></section>`:''}
+  </section>`;
+}
+function calcLoan(){
+  const f = $('#loan'); if (!f) return;
+  const price = +f.dataset.price, dp = +f.dp.value, months = +f.months.value, rate = +f.rate.value || 0;
+  const down = price*dp/100, principal = price-down;
+  const total = principal + principal*rate/100*(months/12);
+  $('#dpv').textContent = `${dp}% (${fmtPrice(down)})`;
+  $('#loanRes').innerHTML = `القسط الشهري حوالي<br><b>${fmtPrice(Math.round(total/months))}</b>`;
+}
+
+/* =========================================================
+   10) الشراء والتواصل (نوافذ منبثقة)
+   ========================================================= */
+function addOrder(o){
+  const order = {id: 1000 + db.orders.length + 1 + Math.floor(Math.random()*9), date: Date.now(), status:'جديد', ...o};
+  db.orders.unshift(order); save(); return order;
+}
+const carHead = c => `<div class="list-item" style="box-shadow:none;background:#f8fafc;padding:8px;margin:10px 0"><img src="${carImg(c)}" style="width:100px" alt=""><div class="grow"><b>${esc(carTitle(c))}</b><div class="price" style="font-size:16px">${fmtPrice(c.price)}</div></div></div>`;
+const contactFields = () => `<div class="row2">${field('الاسم بالكامل',`<input name="name" required maxlength="60">`)}${field('رقم الموبايل',`<input name="phone" required data-type="phone" inputmode="tel" placeholder="01xxxxxxxxx" maxlength="11">`)}</div>`;
+
+/* طلب شراء أو استفسار — تواصل مباشر مع البائع */
+function openRequest(id, type){
+  const c = carById(id);
+  openModal(`<h2>${type==='طلب شراء'?'📩 تقديم طلب شراء':'💬 استفسار عن السيارة'}</h2>${carHead(c)}
+    <form onsubmit="submitRequest(event,${id},'${type}')">
+      ${contactFields()}
+      ${field('رسالتك',`<textarea name="message" rows="3" required maxlength="500">${type==='طلب شراء'?'أرغب في شراء السيارة، برجاء التواصل لإتمام التفاصيل.':'هل السيارة ما زالت متاحة؟'}</textarea>`)}
+      <button class="btn btn-primary btn-block">إرسال للبائع</button>
+    </form>`);
+}
+function submitRequest(e, id, type){
+  e.preventDefault(); if (!checkForm(e.target)) return;
+  const d = formData(e.target);
+  const o = addOrder({carId:id, type, name:d.name, phone:d.phone, message:d.message});
+  openModal(`<div style="text-align:center"><div style="font-size:56px">✅</div><h2>تم إرسال ${type}</h2><p class="muted">رقم الطلب #${o.id} — سيتواصل معك البائع قريبًا على ${esc(d.phone)}.</p><button class="btn btn-primary" style="margin-top:14px" onclick="closeModal()">تمام</button></div>`);
+}
+
+/* تجربة قيادة */
+function openTestDrive(id){
+  const c = carById(id);
+  const tomorrow = new Date(Date.now()+86400000).toISOString().slice(0,10);
+  openModal(`<h2>🛣️ حجز تجربة قيادة</h2>${carHead(c)}
+    <form onsubmit="submitTestDrive(event,${id})">
+      ${contactFields()}
+      <div class="row2">
+        ${field('اليوم',`<input type="date" name="day" required min="${tomorrow}">`)}
+        ${field('الوقت',`<select name="time" required>${opts(['10:00 صباحًا','12:00 ظهرًا','2:00 مساءً','4:00 مساءً','6:00 مساءً'],'','اختر الوقت')}</select>`)}
+      </div>
+      <button class="btn btn-primary btn-block">تأكيد الحجز</button>
+    </form>`);
+}
+function submitTestDrive(e, id){
+  e.preventDefault(); if (!checkForm(e.target)) return;
+  const d = formData(e.target);
+  addOrder({carId:id, type:'تجربة قيادة', name:d.name, phone:d.phone, message:`${d.day} – ${d.time}`});
+  closeModal(); toast('تم إرسال طلب تجربة القيادة، وسيؤكد البائع الموعد','ok');
+}
+
+/* الشراء والدفع الإلكتروني — 3 خطوات */
+let buy = {};
+function openBuy(id){ buy = {id, step:1, plan:'deposit', method:'بطاقة بنكية'}; buyStep(); }
+function buyStep(){
+  const c = carById(buy.id);
+  const amount = buy.plan==='deposit' ? Math.round(c.price*0.05) : c.price;
+  const bar = `<div class="steps">${[1,2,3].map(n=>`<span class="${n<=buy.step?'on':''}"></span>`).join('')}</div>`;
+  let body = '';
+  if (buy.step===1){
+    body = `<p class="muted">الخطوة 1 من 3: بياناتك</p>
+    <form onsubmit="event.preventDefault(); if(checkForm(this)){Object.assign(buy,formData(this));buy.step=2;buyStep();}">
+      ${contactFields()}
+      ${field('محافظة الاستلام',`<select name="gov" required>${opts(db.govs,buy.gov||c.gov,'اختر المحافظة')}</select>`)}
+      <button class="btn btn-primary btn-block">التالي ←</button></form>`;
+  } else if (buy.step===2){
+    body = `<p class="muted">الخطوة 2 من 3: طريقة الدفع</p>
+    <h4 style="margin:10px 0 6px">ماذا تريد أن تدفع؟</h4>
+    <div class="radio-group">
+      <label><input type="radio" name="plan" ${buy.plan==='deposit'?'checked':''} onchange="buy.plan='deposit';buyStep()"> عربون حجز 5٪ (${fmtPrice(Math.round(c.price*0.05))})</label>
+      <label><input type="radio" name="plan" ${buy.plan==='full'?'checked':''} onchange="buy.plan='full';buyStep()"> السعر كامل</label>
+    </div>
+    <h4 style="margin:14px 0 6px">وسيلة الدفع</h4>
+    <div class="radio-group">${['بطاقة بنكية','فوري','InstaPay','محفظة إلكترونية'].map(m=>`<label><input type="radio" name="method" ${buy.method===m?'checked':''} onchange="buy.method='${m}'"> ${m}</label>`).join('')}</div>
+    <p class="muted" style="font-size:13px;margin-top:10px">🔒 سيتم تحويلك لبوابة دفع آمنة لإدخال بيانات الدفع — عربيتك لا يحتفظ ببيانات بطاقتك.</p>
+    <div class="row2" style="margin-top:14px"><button class="btn btn-light" onclick="buy.step=1;buyStep()">→ رجوع</button><button class="btn btn-primary" onclick="buy.step=3;buyStep()">التالي ←</button></div>`;
+  } else {
+    body = `<p class="muted">الخطوة 3 من 3: مراجعة وتأكيد</p>
+    <div class="summary">
+      <div><span>السيارة</span><b>${esc(carTitle(c))}</b></div>
+      <div><span>المشتري</span><b>${esc(buy.name)} – ${esc(buy.phone)}</b></div>
+      <div><span>الاستلام</span><b>${esc(buy.gov)}</b></div>
+      <div><span>وسيلة الدفع</span><b>${buy.method}</b></div>
+      <div><span>${buy.plan==='deposit'?'عربون الحجز (5٪)':'المبلغ الكامل'}</span><b class="price" style="font-size:18px">${fmtPrice(amount)}</b></div>
+      ${buy.plan==='deposit'?`<div><span>المتبقي عند الاستلام</span><b>${fmtPrice(c.price-amount)}</b></div>`:''}
+    </div>
+    <p class="muted" style="font-size:13px">العربون قابل للاسترداد في حالة وجود اختلاف بين السيارة والإعلان عند المعاينة.</p>
+    <div class="row2" style="margin-top:12px"><button class="btn btn-light" onclick="buy.step=2;buyStep()">→ رجوع</button><button class="btn btn-accent" onclick="confirmBuy(${amount})">🔒 ادفع ${fmtPrice(amount)}</button></div>`;
+  }
+  openModal(`<h2>🔒 شراء ودفع أونلاين</h2>${carHead(c)}${bar}${body}`);
+}
+function confirmBuy(amount){
+  /* هنا في النسخة النهائية يتم التحويل لبوابة الدفع (مثل Paymob أو Fawry) */
+  const o = addOrder({carId:buy.id, type:'دفع إلكتروني', name:buy.name, phone:buy.phone, message:`${buy.plan==='deposit'?'عربون':'دفع كامل'} ${fmtPrice(amount)} عبر ${buy.method} – استلام ${buy.gov}`});
+  openModal(`<div style="text-align:center"><div style="font-size:56px">🎉</div><h2>تم تأكيد طلبك</h2>
+    <p class="muted">رقم الطلب #${o.id}<br>تم استلام ${fmtPrice(amount)} (عملية تجريبية). سيتواصل معك فريق عربيتك والبائع لترتيب المعاينة والاستلام.</p>
+    <button class="btn btn-primary" style="margin-top:14px" onclick="closeModal()">تمام</button></div>`);
+}
+
+/* طلب تقييم سيارة */
+function openValuation(){
+  openModal(`<h2>📋 اطلب تقييم سيارتك</h2><p class="muted">املأ البيانات وهيتواصل معاك خبير خلال 24 ساعة.</p>
+    <form onsubmit="submitValuation(event)" style="margin-top:12px">
+      <div class="row2">
+        ${field('الماركة',`<select name="brand" required onchange="fillModels(this,this.form.model,'اختر الموديل')">${opts(Object.keys(db.brands),'','اختر الماركة')}</select>`)}
+        ${field('الموديل',`<select name="model" required>${opts([],'','اختر الموديل')}</select>`)}
+      </div>
+      <div class="row2">
+        ${field('سنة الصنع',`<select name="year" required>${opts(years(),'','اختر السنة')}</select>`)}
+        ${field('عدد الكيلومترات',`<input type="number" name="km" required min="0">`)}
+      </div>
+      ${field('المحافظة',`<select name="gov" required>${opts(db.govs,'','اختر المحافظة')}</select>`)}
+      ${contactFields()}
+      <button class="btn btn-primary btn-block">إرسال طلب التقييم</button>
+    </form>`);
+}
+function submitValuation(e){
+  e.preventDefault(); if (!checkForm(e.target)) return;
+  const d = formData(e.target);
+  addOrder({carId:null, type:'تقييم سيارة', name:d.name, phone:d.phone, message:`${d.brand} ${d.model} ${d.year} – ${fmtKm(d.km)} – ${d.gov}`});
+  closeModal(); toast('تم استلام طلب التقييم ✅','ok');
+}
+function openLoanInfo(){
+  openModal(`<h2>💳 التمويل والتقسيط</h2>
+    <p class="muted">نوفر خيارات تقسيط من خلال البنوك وشركات التمويل الشريكة بمقدم يبدأ من 20٪ وحتى 5 سنوات.</p>
+    <form id="loan" oninput="calcLoan()" data-price="1000000" style="margin-top:12px">
+      ${field('سعر السيارة',`<input type="number" value="1000000" min="50000" step="10000" oninput="this.form.dataset.price=this.value">`)}
+      ${field('المقدّم: <span id="dpv"></span>',`<input type="range" name="dp" min="20" max="80" step="5" value="30">`)}
+      <div class="row2">
+        ${field('المدة',`<select name="months">${[12,24,36,48,60].map(m=>`<option value="${m}" ${m===48?'selected':''}>${m/12} سنوات</option>`).join('')}</select>`)}
+        ${field('الفائدة السنوية %',`<input type="number" name="rate" value="18" min="0" max="50" step="0.5">`)}
+      </div>
+    </form>
+    <div class="calc-result" id="loanRes"></div>
+    <a href="#/cars" class="btn btn-primary btn-block" style="margin-top:12px" onclick="closeModal()">تصفح السيارات</a>`);
+  calcLoan();
+}
+
+/* الإبلاغ عن إعلان */
+function openReport(id){
+  openModal(`<h2>⚠️ الإبلاغ عن الإعلان</h2>
+    <form onsubmit="submitReport(event,${id})" style="margin-top:12px">
+      ${field('سبب البلاغ',`<select name="reason" required>${opts(['السيارة مباعة','السعر غير منطقي','صور أو بيانات غير صحيحة','محاولة احتيال','أخرى'],'','اختر السبب')}</select>`)}
+      ${field('تفاصيل (اختياري)',`<textarea name="details" rows="3" maxlength="400"></textarea>`)}
+      <button class="btn btn-danger btn-block">إرسال البلاغ</button>
+    </form>`);
+}
+function submitReport(e, id){
+  e.preventDefault(); if (!checkForm(e.target)) return;
+  const d = formData(e.target);
+  db.reports.unshift({id:Date.now(), carId:id, reason:d.reason, details:d.details, date:Date.now(), resolved:false});
+  save(); closeModal(); toast('شكرًا، سيتم مراجعة البلاغ','ok');
+}
+
+/* =========================================================
+   11) المقارنة والمفضلة
+   ========================================================= */
+function comparePage(){
+  const cars = db.compare.map(carById).filter(Boolean);
+  if (cars.length < 2) return `<section class="container page"><h1>مقارنة السيارات</h1><div class="grid" style="margin-top:16px">${emptyBox('⇄','اختار سيارتين على الأقل','اضغط زر "قارن" على أي سيارة لإضافتها هنا (حتى 4 سيارات).',`<a class="btn btn-primary" href="#/cars">تصفح السيارات</a>`)}${cars.map(card).join('')}</div></section>`;
+  const minPrice = Math.min(...cars.map(c=>c.price)), minKm = Math.min(...cars.map(c=>c.km)), maxYear = Math.max(...cars.map(c=>c.year));
+  const row = (label, fn, best) => `<tr><th>${label}</th>${cars.map(c=>`<td class="${best&&best(c)?'best':''}">${fn(c)}</td>`).join('')}</tr>`;
+  return `<section class="container page">
+    <div class="section-head"><h1>مقارنة السيارات</h1><button class="btn btn-light btn-sm" onclick="db.compare=[];save();render()">مسح المقارنة</button></div>
+    <p class="muted" style="margin-bottom:12px">الخانات الخضراء هي الأفضل في كل بند.</p>
+    <div class="table-wrap"><table class="data cmp">
+      <tr><th></th>${cars.map(c=>`<td><img src="${carImg(c)}" alt=""><b>${esc(c.brand)} ${esc(c.model)}</b></td>`).join('')}</tr>
+      ${row('السعر', c=>fmtPrice(c.price), c=>c.price===minPrice)}
+      ${row('سنة الصنع', c=>c.year, c=>c.year===maxYear)}
+      ${row('الحالة', c=>c.condition)}
+      ${row('الكيلومترات', c=>fmtKm(c.km), c=>c.km===minKm)}
+      ${row('نوع الوقود', c=>c.fuel)}
+      ${row('ناقل الحركة', c=>c.trans)}
+      ${row('سعة المحرك', c=>c.engine+' سي سي')}
+      ${row('المحافظة', c=>esc(c.gov))}
+      ${row('البائع', c=>c.seller.type)}
+      <tr><th></th>${cars.map(c=>`<td><a class="btn btn-primary btn-sm" href="#/car/${c.id}">التفاصيل</a> <button class="btn btn-danger btn-sm" onclick="toggleCompare(${c.id})">إزالة</button></td>`).join('')}</tr>
+    </table></div></section>`;
+}
+function favoritesPage(){
+  const cars = db.favs.map(carById).filter(c => c && isVisible(c));
+  return `<section class="container page"><h1>♥ المفضلة</h1><div class="grid" style="margin-top:16px">${cars.length ? cars.map(card).join('') : emptyBox('♡','لا توجد سيارات في المفضلة','اضغط على القلب في أي سيارة لحفظها هنا.',`<a class="btn btn-primary" href="#/cars">تصفح السيارات</a>`)}</div></section>`;
+}
+
+/* =========================================================
+   12) إضافة سيارة (للأفراد والمعارض)
+   ========================================================= */
+let newPhotos = [];
+function sellPage(){
+  newPhotos = [];
+  return `<section class="container page" style="max-width:860px">
+    <h1>أضف سيارتك للبيع</h1><p class="muted">الإعلان مجاني، وبيتراجع من فريق عربيتك قبل النشر.</p>
+    <form class="form-card" style="margin-top:16px" onsubmit="submitCar(event)" novalidate>
+      <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <h3>بيانات البائع</h3>
+      ${field('نوع الحساب',`<div class="radio-group"><label><input type="radio" name="type" value="فرد" checked> 👤 فرد</label><label><input type="radio" name="type" value="معرض"> 🏢 معرض</label></div>`)}
+      <div class="row2">${field('الاسم / اسم المعرض',`<input name="sname" required maxlength="60">`)}${field('رقم الموبايل',`<input name="phone" required data-type="phone" inputmode="tel" placeholder="01xxxxxxxxx" maxlength="11">`)}</div>
+
+      <h3>بيانات السيارة</h3>
+      <div class="row3">
+        ${field('الماركة',`<select name="brand" required onchange="fillModels(this,this.form.model,'اختر الموديل')">${opts(Object.keys(db.brands),'','اختر الماركة')}</select>`)}
+        ${field('الموديل',`<select name="model" required>${opts([],'','اختر الموديل')}</select>`)}
+        ${field('سنة الصنع',`<select name="year" required>${opts(years(),'','اختر السنة')}</select>`)}
+      </div>
+      <div class="row3">
+        ${field('الحالة',`<select name="condition" required>${opts(['جديدة','مستعملة'],'مستعملة','')}</select>`)}
+        ${field('عدد الكيلومترات',`<input type="number" name="km" required min="0" value="0">`)}
+        ${field('سعة المحرك (سي سي)',`<input type="number" name="engine" required min="600" placeholder="1600">`)}
+      </div>
+      <div class="row3">
+        ${field('نوع الوقود',`<select name="fuel" required>${opts(FUELS,'بنزين','')}</select>`)}
+        ${field('ناقل الحركة',`<select name="trans" required>${opts(TRANS,'أوتوماتيك','')}</select>`)}
+        ${field('شكل السيارة',`<select name="body"><option value="sedan">سيدان</option><option value="suv">SUV / كروس أوفر</option><option value="hatch">هاتشباك</option></select>`)}
+      </div>
+      <div class="row3">
+        ${field('اللون',`<input name="colorName" placeholder="مثال: أبيض" maxlength="20">`)}
+        ${field('لون الصورة الافتراضية',`<input type="color" name="color" value="#c0c4c8" style="height:44px;padding:4px">`)}
+        ${field('المحافظة',`<select name="gov" required>${opts(db.govs,'','اختر المحافظة')}</select>`)}
+      </div>
+      ${field('السعر المطلوب (جنيه مصري)',`<input type="number" name="price" required min="10000" step="1000" placeholder="مثال: 950000">`)}
+      ${field('وصف حالة السيارة',`<textarea name="desc" rows="4" required maxlength="1000" placeholder="الصيانات، الحوادث، الفابريكا، الإضافات..."></textarea>`)}
+
+      <h3>صور السيارة</h3>
+      ${field('ارفع حتى 4 صور (اختياري)',`<input type="file" accept="image/*" multiple onchange="loadPhotos(this)">`)}
+      <div class="thumbs-preview" id="preview"></div>
+
+      <button class="btn btn-accent btn-block" style="margin-top:16px">نشر الإعلان (يُراجَع قبل الظهور)</button>
+    </form></section>`;
+}
+/* تصغير الصور قبل حفظها حتى لا تمتلئ مساحة المتصفح */
+function loadPhotos(input){
+  const files = [...input.files].slice(0,4);
+  newPhotos = [];
+  $('#preview').innerHTML = '';
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 800/img.width);
+        const cv = document.createElement('canvas');
+        cv.width = img.width*scale; cv.height = img.height*scale;
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        const url = cv.toDataURL('image/jpeg', 0.7);
+        newPhotos.push(url);
+        $('#preview').insertAdjacentHTML('beforeend', `<img src="${url}" alt="">`);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function submitCar(e){
+  e.preventDefault();
+  const form = e.target, d = formData(form);
+  if (d.website) return;                 // روبوت سبام ملأ الحقل المخفي
+  if (!checkForm(form)) return;
+  db.cars.push({
+    id: db.nextId++, brand:d.brand, model:d.model, year:+d.year, price:+d.price, oldPrice:null, gov:d.gov,
+    condition:d.condition, km: d.condition==='جديدة' ? 0 : +d.km, fuel:d.fuel, trans:d.trans, engine:+d.engine,
+    body:d.body, color:d.color, colorName:d.colorName, desc:d.desc,
+    seller:{name:d.sname, type:d.type, phone:d.phone}, featured:false, created:Date.now(),
+    status:'pending', photos:newPhotos, mine:true
+  });
+  save(); toast('تم إرسال إعلانك وهو الآن قيد المراجعة ✅','ok');
+  location.hash = '#/account';
+}
+
+/* =========================================================
+   13) حساب البائع — إدارة إعلاناتي
+   ========================================================= */
+function accountPage(){
+  const mine = db.cars.filter(c => c.mine);
+  const ids = mine.map(c => c.id);
+  const reqs = db.orders.filter(o => ids.includes(o.carId));
+  return `<section class="container page">
+    <div class="notice">نسخة تجريبية: في الموقع النهائي هتظهر الصفحة دي بعد تسجيل الدخول برقم الموبايل أو الإيميل.</div>
+    <div class="section-head"><h1>إعلاناتي</h1><a href="#/sell" class="btn btn-accent">+ إعلان جديد</a></div>
+    ${mine.length ? mine.map(c => `<div class="list-item">
+        <img src="${carImg(c)}" alt="">
+        <div class="grow"><a href="#/car/${c.id}"><b>${esc(carTitle(c))}</b></a> <span class="chip ${STATUS[c.status][1]}">${STATUS[c.status][0]}</span>
+          <div class="price" style="font-size:17px">${fmtPrice(c.price)}</div>
+          <div class="muted" style="font-size:13px">${fmtDate(c.created)} · ${db.orders.filter(o=>o.carId===c.id).length} طلبات/استفسارات</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-light btn-sm" onclick="editPrice(${c.id})">تعديل السعر</button>
+          ${c.status==='active'?`<button class="btn btn-light btn-sm" onclick="setStatus(${c.id},'paused')">إيقاف</button>`:''}
+          ${c.status==='paused'?`<button class="btn btn-light btn-sm" onclick="setStatus(${c.id},'active')">تفعيل</button>`:''}
+          ${['active','paused'].includes(c.status)?`<button class="btn btn-success btn-sm" onclick="setStatus(${c.id},'sold')">تم البيع</button>`:''}
+          <button class="btn btn-danger btn-sm" onclick="deleteCar(${c.id})">حذف</button>
+        </div></div>`).join('')
+      : `<div class="grid">${emptyBox('🚗','لسه ما ضفتش إعلانات','أضف أول سيارة ليك وهتظهر هنا مع حالة المراجعة.',`<a class="btn btn-accent" href="#/sell">أضف سيارتك</a>`)}</div>`}
+    <h2 style="margin:28px 0 12px">الطلبات والاستفسارات على سياراتي</h2>
+    ${ordersTable(reqs, false)}
+  </section>`;
+}
+function editPrice(id){
+  const c = carById(id);
+  const v = prompt('السعر الجديد بالجنيه المصري:', c.price);
+  if (v===null) return;
+  if (!(+v >= 10000)) return toast('سعر غير صحيح','err');
+  if (+v < c.price) c.oldPrice = c.price;
+  c.price = +v; save(); render(); toast('تم تحديث السعر','ok');
+}
+function setStatus(id, status){ carById(id).status = status; save(); render(); toast('تم تحديث حالة الإعلان','ok'); }
+function deleteCar(id){
+  if (!confirm('متأكد من حذف الإعلان نهائيًا؟')) return;
+  db.cars = db.cars.filter(c => c.id!==id);
+  db.favs = db.favs.filter(x => x!==id); db.compare = db.compare.filter(x => x!==id);
+  save(); render(); toast('تم حذف الإعلان');
+}
+function ordersTable(list, admin){
+  if (!list.length) return `<div class="grid">${emptyBox('📭','لا توجد طلبات حاليًا','')}</div>`;
+  return `<div class="table-wrap"><table class="data">
+    <tr><th>#</th><th>النوع</th><th>السيارة</th><th>العميل</th><th>التفاصيل</th><th>التاريخ</th><th>الحالة</th></tr>
+    ${list.map(o => { const c = carById(o.carId); return `<tr>
+      <td>${o.id}</td><td><span class="chip">${o.type}</span></td>
+      <td>${c?`<a href="#/car/${c.id}" style="color:var(--primary-2)">${esc(carTitle(c))}</a>`:'—'}</td>
+      <td>${esc(o.name)}<br><a href="tel:${esc(o.phone)}" class="muted">${esc(o.phone)}</a></td>
+      <td style="max-width:260px">${esc(o.message)}</td><td>${fmtDate(o.date)}</td>
+      <td>${admin ? `<select onchange="setOrderStatus(${o.id},this.value)">${opts(ORDER_STATUS,o.status,null)}</select>` : o.status}</td></tr>`; }).join('')}
+  </table></div>`;
+}
+function setOrderStatus(id, s){ db.orders.find(o => o.id===id).status = s; save(); toast('تم تحديث حالة الطلب','ok'); }
+
+/* =========================================================
+   14) لوحة الإدارة
+   ========================================================= */
+let adminTab = 'pending';
+function adminPage(){
+  const pending = db.cars.filter(c => c.status==='pending');
+  const openReports = db.reports.filter(r => !r.resolved);
+  const tabs = [['pending',`مراجعة الإعلانات (${pending.length})`],['listings','كل الإعلانات'],['orders','الطلبات والاستفسارات'],['reports',`البلاغات (${openReports.length})`],['users','المستخدمون والبائعون'],['lists','الماركات والمحافظات']];
+  return `<section class="container page">
+    <div class="notice">نسخة تجريبية: في الموقع النهائي لوحة الإدارة محمية بتسجيل دخول للمشرفين فقط.</div>
+    <h1>لوحة الإدارة</h1>
+    <div class="admin-stats" style="margin-top:14px">
+      <div class="stat"><b>${db.cars.filter(c=>c.status==='active').length}</b>إعلان منشور</div>
+      <div class="stat"><b>${pending.length}</b>قيد المراجعة</div>
+      <div class="stat"><b>${db.orders.filter(o=>o.status==='جديد').length}</b>طلب جديد</div>
+      <div class="stat"><b>${openReports.length}</b>بلاغ مفتوح</div>
+    </div>
+    <div class="tabs">${tabs.map(([k,t])=>`<button class="${adminTab===k?'on':''}" onclick="adminTab='${k}';render()">${t}</button>`).join('')}</div>
+    <div>${adminTabContent()}</div>
+  </section>`;
+}
+function adminTabContent(){
+  if (adminTab==='pending'){
+    const list = db.cars.filter(c => c.status==='pending');
+    return list.length ? list.map(c => `<div class="list-item">
+      <img src="${carImg(c)}" alt=""><div class="grow"><b>${esc(carTitle(c))}</b> – ${fmtPrice(c.price)}
+      <div class="muted" style="font-size:14px">${esc(c.seller.name)} (${c.seller.type}) · ${esc(c.seller.phone)} · ${esc(c.gov)}</div>
+      <div style="font-size:14px">${esc(c.desc)}</div></div>
+      <div style="display:flex;gap:6px"><a class="btn btn-light btn-sm" href="#/car/${c.id}" onclick="carById(${c.id}).mine=true">معاينة</a>
+      <button class="btn btn-success btn-sm" onclick="setStatus(${c.id},'active')">✓ موافقة ونشر</button>
+      <button class="btn btn-danger btn-sm" onclick="setStatus(${c.id},'rejected')">✕ رفض</button></div></div>`).join('')
+      : `<div class="grid">${emptyBox('✅','لا توجد إعلانات تنتظر المراجعة','')}</div>`;
+  }
+  if (adminTab==='listings') return `<div class="table-wrap"><table class="data">
+    <tr><th>السيارة</th><th>البائع</th><th>السعر</th><th>الحالة</th><th>مميزة</th><th></th></tr>
+    ${db.cars.map(c => `<tr><td><a href="#/car/${c.id}" onclick="carById(${c.id}).mine=carById(${c.id}).mine||${c.status!=='active'}"><b>${esc(carTitle(c))}</b></a></td><td>${esc(c.seller.name)}</td><td>${fmtPrice(c.price)}</td>
+      <td><select onchange="setStatus(${c.id},this.value)">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${c.status===k?'selected':''}>${v[0]}</option>`).join('')}</select></td>
+      <td><button class="btn btn-sm ${c.featured?'btn-accent':'btn-light'}" onclick="toggleFeatured(${c.id})">${c.featured?'★ مميزة':'☆ تمييز'}</button></td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteCar(${c.id})">حذف</button></td></tr>`).join('')}
+  </table></div>`;
+  if (adminTab==='orders') return ordersTable(db.orders, true);
+  if (adminTab==='reports') return db.reports.length ? db.reports.map(r => { const c = carById(r.carId); return `<div class="list-item">
+    <div class="grow"><b>${esc(r.reason)}</b> ${r.resolved?'<span class="chip chip-green">تم الحل</span>':'<span class="chip chip-red">مفتوح</span>'}
+    <div class="muted" style="font-size:14px">${c?esc(carTitle(c)):'إعلان محذوف'} · ${fmtDate(r.date)}</div><div style="font-size:14px">${esc(r.details||'')}</div></div>
+    <div style="display:flex;gap:6px">${c?`<a class="btn btn-light btn-sm" href="#/car/${c.id}">عرض الإعلان</a><button class="btn btn-danger btn-sm" onclick="setStatus(${c.id},'paused')">إيقاف الإعلان</button>`:''}
+    ${!r.resolved?`<button class="btn btn-success btn-sm" onclick="resolveReport(${r.id})">تم الحل</button>`:''}</div></div>`; }).join('')
+    : `<div class="grid">${emptyBox('🛡️','لا توجد بلاغات','')}</div>`;
+  if (adminTab==='users'){
+    const users = {};
+    db.cars.forEach(c => { const u = users[c.seller.phone] ||= {...c.seller, count:0}; u.count++; });
+    return `<div class="table-wrap"><table class="data"><tr><th>الاسم</th><th>النوع</th><th>الموبايل</th><th>عدد الإعلانات</th><th>الحالة</th></tr>
+      ${Object.values(users).map(u => { const b = db.blocked.includes(u.phone); return `<tr><td><b>${esc(u.name)}</b></td><td>${u.type}</td><td>${esc(u.phone)}</td><td>${u.count}</td>
+      <td><button class="btn btn-sm ${b?'btn-success':'btn-danger'}" onclick="toggleBlock('${esc(u.phone)}')">${b?'إعادة تفعيل':'إيقاف الحساب'}</button></td></tr>`; }).join('')}</table></div>`;
+  }
+  /* الماركات والمحافظات */
+  return `<div class="form-card">
+    <h3>الماركات والموديلات</h3>
+    <form class="row2" onsubmit="event.preventDefault();addBrand(this)" style="align-items:end">${field('ماركة جديدة',`<input name="b" required>`)}<button class="btn btn-primary" style="margin-bottom:12px">إضافة ماركة</button></form>
+    ${Object.entries(db.brands).map(([b,models]) => `<div style="border-top:1px solid var(--border);padding:10px 0">
+      <b>${esc(b)}</b> <button class="btn btn-danger btn-sm" onclick="delBrand('${esc(b)}')">حذف الماركة</button>
+      <div class="tag-list">${models.map((m,i)=>`<span class="tag">${esc(m)}<button onclick="delModel('${esc(b)}',${i})" aria-label="حذف">✕</button></span>`).join('')}
+      <button class="btn btn-light btn-sm" onclick="addModel('${esc(b)}')">+ موديل</button></div></div>`).join('')}
+    <h3 style="margin-top:20px">المحافظات (${db.govs.length})</h3>
+    <div class="tag-list">${db.govs.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>
+    <h3 style="margin-top:20px">بيانات تجريبية</h3>
+    <button class="btn btn-danger" onclick="if(confirm('إرجاع كل البيانات للوضع الأصلي؟')){db=seed();save();render();toast('تمت إعادة التعيين','ok')}">إعادة ضبط البيانات التجريبية</button>
+  </div>`;
+}
+function toggleFeatured(id){ const c = carById(id); c.featured = !c.featured; save(); render(); }
+function resolveReport(id){ db.reports.find(r => r.id===id).resolved = true; save(); render(); toast('تم إغلاق البلاغ','ok'); }
+function toggleBlock(phone){ const i = db.blocked.indexOf(phone); i>-1 ? db.blocked.splice(i,1) : db.blocked.push(phone); save(); render(); toast(i>-1?'تم تفعيل الحساب':'تم إيقاف الحساب وإخفاء إعلاناته','ok'); }
+function addBrand(form){ const b = form.b.value.trim(); if (!b) return; if (db.brands[b]) return toast('الماركة موجودة بالفعل','err'); db.brands[b] = []; save(); render(); toast('تمت إضافة الماركة','ok'); }
+function delBrand(b){ if (!confirm(`حذف ماركة ${b}؟`)) return; delete db.brands[b]; save(); render(); }
+function addModel(b){ const m = (prompt(`اسم الموديل الجديد لـ ${b}:`)||'').trim(); if (!m) return; db.brands[b].push(m); save(); render(); }
+function delModel(b, i){ db.brands[b].splice(i,1); save(); render(); }
+
+function notFound(msg='الصفحة غير موجودة'){
+  return `<section class="container page"><div class="grid">${emptyBox('🚧',msg,'ممكن يكون الإعلان اتباع أو اتشال.',`<a class="btn btn-primary" href="#/cars">تصفح السيارات</a>`)}</div></section>`;
+}
+
+/* ===== تشغيل الموقع ===== */
+$('#year').textContent = new Date().getFullYear();
+load();
+render();
+</script>
+</body>
+</html>
